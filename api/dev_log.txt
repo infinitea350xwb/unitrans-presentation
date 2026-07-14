@@ -1,0 +1,15 @@
+2026-1-24
+Disabled Row Level Security temporarily to test out CRUD operations in API. Need to switch it back on.
+
+2026-1-25
+1. -UNITRANS umoiq has a cap on how many no. of queries you can send to the API using a specific key. You cannot prompt it too often.
+2. -curl "https://webservices.umoiq.com/api/pub/v1/locations/38.557898,-121.720308/predictions" only works if the given coordinates match that of a bus stop in the catalog, not any random coordinates. (some places seem to work, still testing)
+3. Maybe set the boundary of Davis and limit locations to within Davis?
+
+2026-1-27
+1. For notification service, either do local machine cron, or hosted platform scheduled actions (Vercel, Render, Fly, etc.). Need to decide on which hosting platform
+
+2026-2-10
+-Running otp-react-redux: using react of lower version (16), need to update dependency list in main app
+-For navigation: might need to purchase a geocoder API so that users can search a custom place on map (may skip if budget is a constraint)
+

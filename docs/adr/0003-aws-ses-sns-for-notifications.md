@@ -1,0 +1,5 @@
+# Notifications sent via Amazon SES (email) and Amazon SNS (SMS), not Resend/Twilio
+
+Notifications go out over two channels (email and SMS, per-user choice — see CONTEXT.md's Notification Channel). We considered dedicated third-party providers (Resend for email, Twilio for SMS) against staying AWS-native (SES + SNS), given the API already runs on AWS Lightsail.
+
+We chose AWS-native: one vendor/bill, one IAM role the Lightsail instance can assume for both channels, no separate account sprawl. The known cost: SES starts in sandbox mode (can only email verified addresses until AWS approves production access) and SNS SMS in the US needs a registered 10DLC campaign or toll-free number before sending at volume to unverified numbers — both introduce an approval-lag prerequisite before real users can receive notifications, which a dedicated provider (Resend/Twilio) would not have required. Build and test against verified addresses/numbers first; file the SES production-access and 10DLC registration requests early since they are on AWS's timeline, not ours.
